@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Veko Construction</title>
+    <meta name="description" content="Veko Construction Portfolio - Completed government and private construction projects.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-building"></i> Veko Construction
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="machinery.html" class="nav-link">Machinery</a></li>
+                <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                <li><a href="tenders.html" class="nav-link">Tenders</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Our Projects</h1>
+            <p>Showcasing Our Expertise and Experience</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="government">Government</button>
+                <button class="filter-btn" data-filter="private">Private</button>
+                <button class="filter-btn" data-filter="earthwork">Earthwork</button>
+                <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-category="government">
+                    <div class="project-image">
+                        <i class="fas fa-road"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Government Tender</span>
+                        <h3>Rural Road Development Project</h3>
+                        <p>Construction of 50 km rural connectivity road connecting 15 villages. Completed with high-quality bituminous surface and proper drainage systems.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Rajasthan</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-category="government">
+                    <div class="project-image">
+                        <i class="fas fa-tractor"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Government Tender</span>
+                        <h3>Land Leveling and Grading</h3>
+                        <p>Large-scale land leveling project for agricultural development covering 500 hectares. Precision grading and soil preparation for better crop yield.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Punjab</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-category="infrastructure">
+                    <div class="project-image">
+                        <i class="fas fa-water"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Infrastructure</span>
+                        <h3>Irrigation Canal Construction</h3>
+                        <p>Development of 25 km irrigation canal with proper embankment construction and water management systems for agricultural irrigation.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Haryana</span>
+                            <span><i class="fas fa-calendar"></i> 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card" data-category="private">
+                    <div class="project-image">
+                        <i class="fas fa-building"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Private Tender</span>
+                        <h3>Real Estate Development</h3>
+                        <p>Site preparation and earthwork for 200-acre residential complex including land leveling, drainage, and utility trenching.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
+                            <span><i class="fas fa-calendar"></i> 2022-2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card" data-category="earthwork">
+                    <div class="project-image">
+                        <i class="fas fa-mountain"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Earthwork</span>
+                        <h3>Embankment Construction</h3>
+                        <p>Highway embankment construction with proper compaction for a 60 km expressway project. High-quality earth filling with quality testing.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card" data-category="infrastructure">
+                    <div class="project-image">
+                        <i class="fas fa-pipe"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Infrastructure</span>
+                        <h3>Pipeline Installation Project</h3>
+                        <p>Underground water and sewage pipeline installation covering 80 km with proper trenching, laying, and testing.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Madhya Pradesh</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card" data-category="government">
+                    <div class="project-image">
+                        <i class="fas fa-droplet"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Government Tender</span>
+                        <h3>Drainage Excavation Project</h3>
+                        <p>Large-scale drainage nali construction for water management and flood prevention in agricultural areas covering 35 km.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Bihar</span>
+                            <span><i class="fas fa-calendar"></i> 2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card" data-category="private">
+                    <div class="project-image">
+                        <i class="fas fa-cube"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Private Tender</span>
+                        <h3>Industrial Complex Development</h3>
+                        <p>Complete earthwork and site preparation for industrial park with multiple units. Soil compaction and foundation preparation.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Maharashtra</span>
+                            <span><i class="fas fa-calendar"></i> 2021-2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="project-card" data-category="earthwork">
+                    <div class="project-image">
+                        <i class="fas fa-leaf"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Earthwork</span>
+                        <h3>Field Leveling and Maintenance</h3>
+                        <p>Agricultural field maintenance (Khet Marammat) for 300 hectares including leveling, drainage correction, and soil improvement.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Gujarat</span>
+                            <span><i class="fas fa-calendar"></i> 2021</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 10 -->
+                <div class="project-card" data-category="government">
+                    <div class="project-image">
+                        <i class="fas fa-road"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Government Tender</span>
+                        <h3>Village Road Network</h3>
+                        <p>Construction of interconnected village road network totaling 120 km with proper drainage and surface finishing.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Odisha</span>
+                            <span><i class="fas fa-calendar"></i> 2021</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 11 -->
+                <div class="project-card" data-category="infrastructure">
+                    <div class="project-image">
+                        <i class="fas fa-wrench"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Infrastructure</span>
+                        <h3>Utility Trenching and Installation</h3>
+                        <p>Underground utility trenching for power, telecom, and water lines covering extensive network across urban area.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Telangana</span>
+                            <span><i class="fas fa-calendar"></i> 2021</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 12 -->
+                <div class="project-card" data-category="private">
+                    <div class="project-image">
+                        <i class="fas fa-tractor"></i>
+                        <div class="project-overlay">
+                            <a href="#" class="project-link">View Details</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-category">Private Tender</span>
+                        <h3>Agricultural Land Development</h3>
+                        <p>Development of 400 hectares for organized agricultural farming with modern land preparation and irrigation structuring.</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Karnataka</span>
+                            <span><i class="fas fa-calendar"></i> 2020-2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Stats Section -->
+    <section class="project-stats">
+        <div class="container">
+            <h2 class="section-title">Project Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100+</h3>
+                    <p>Satisfied Clients</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5000+</h3>
+                    <p>Hectares Developed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>1000+</h3>
+                    <p>Road km Constructed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Have a Project in Mind?</h2>
+            <p>Contact us for your next construction or earthwork project</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+                <a href="services.html" class="btn btn-outline">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Veko Construction</h4>
+                    <p>Your trusted partner in civil construction and infrastructure development.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="machinery.html">Machinery</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Government Tenders</a></li>
+                        <li><a href="services.html">Private Tenders</a></li>
+                        <li><a href="services.html">Earthwork</a></li>
+                        <li><a href="services.html">Land Development</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                    <p><i class="fas fa-phone"></i> +91 XXXXX XXXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@vekoconstruction.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veko Construction. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

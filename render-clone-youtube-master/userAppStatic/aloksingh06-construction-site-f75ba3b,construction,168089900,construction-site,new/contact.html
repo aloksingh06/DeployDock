@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Veko Construction</title>
+    <meta name="description" content="Contact Veko Construction - Get in touch for tenders, services, machinery rental, or inquiries.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-building"></i> Veko Construction
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="machinery.html" class="nav-link">Machinery</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="tenders.html" class="nav-link">Tenders</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>Contact Us</h1>
+            <p>Get in Touch with Our Team</p>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Office Location</h3>
+                    <p>Veko Construction Headquarters<br>
+                    Construction House<br>
+                    Industrial Area<br>
+                    India</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>Main: +91 XXXXX XXXXX<br>
+                    Mobile: +91 XXXXX XXXXX<br>
+                    WhatsApp: +91 XXXXX XXXXX<br>
+                    24/7 Support Available</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@vekoconstruction.com<br>
+                    tenders@vekoconstruction.com<br>
+                    machinery@vekoconstruction.com<br>
+                    support@vekoconstruction.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Business Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                    Saturday: 9:00 AM - 2:00 PM<br>
+                    Sunday: Closed<br>
+                    Emergency: 24/7 Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Placeholder -->
+    <section class="map-section">
+        <div id="map" class="map-placeholder">
+            <i class="fas fa-map"></i>
+            <p>Google Map will be displayed here</p>
+        </div>
+    </section>
+
+    <!-- Contact Forms Section -->
+    <section class="contact-forms-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="forms-grid">
+                <!-- General Contact Form -->
+                <div class="form-card">
+                    <h3>General Inquiry</h3>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="form-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Tender Inquiry Form -->
+                <div class="form-card">
+                    <h3>Tender Inquiry</h3>
+                    <form class="tender-form" id="tenderForm">
+                        <div class="form-group">
+                            <label for="tender-name">Name *</label>
+                            <input type="text" id="tender-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tender-email">Email *</label>
+                            <input type="email" id="tender-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tender-phone">Phone *</label>
+                            <input type="tel" id="tender-phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tender-type">Tender Type *</label>
+                            <select id="tender-type" name="tender_type" required>
+                                <option value="">Select Type</option>
+                                <option value="government">Government Tender</option>
+                                <option value="private">Private Tender</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tender-details">Project Details *</label>
+                            <textarea id="tender-details" name="details" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="form-btn">Submit Inquiry</button>
+                    </form>
+                </div>
+
+                <!-- Machinery Booking Form -->
+                <div class="form-card">
+                    <h3>Machinery Booking</h3>
+                    <form class="machinery-form" id="machineryForm">
+                        <div class="form-group">
+                            <label for="mach-name">Name *</label>
+                            <input type="text" id="mach-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mach-email">Email *</label>
+                            <input type="email" id="mach-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mach-phone">Phone *</label>
+                            <input type="tel" id="mach-phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="machine-type">Machine Type *</label>
+                            <select id="machine-type" name="machine_type" required>
+                                <option value="">Select Machine</option>
+                                <option value="jcb">JCB 3DX</option>
+                                <option value="tractor">John Deere Tractor</option>
+                                <option value="excavator">Excavator</option>
+                                <option value="dumper">Dumper/Trolley</option>
+                                <option value="tanker">Water Tanker</option>
+                                <option value="compactor">Soil Compactor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rental-period">Rental Period *</label>
+                            <select id="rental-period" name="rental_period" required>
+                                <option value="">Select Period</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="long-term">Long-term</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="form-btn">Book Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp CTA Section -->
+    <section class="whatsapp-cta">
+        <div class="container">
+            <div class="whatsapp-card">
+                <i class="fab fa-whatsapp"></i>
+                <h2>Chat with Us on WhatsApp</h2>
+                <p>Quick response and instant support for your inquiries</p>
+                <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-link" target="_blank">Open WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>How do I get a quote for services?</h3>
+                    <p>You can submit a detailed inquiry through our contact form, call us, or email us. Our team will respond within 24 hours with a customized quote.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What is your response time for inquiries?</h3>
+                    <p>We typically respond to inquiries within 24 hours on business days. For urgent matters, call us directly at our phone numbers.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do you provide government tender support?</h3>
+                    <p>Yes, we have extensive experience with government tenders. We provide complete support from bidding to project execution.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What machinery is available for rent?</h3>
+                    <p>We offer JCB, Tractor, Excavator, Dumper, Water Tanker, and Soil Compactor. Rental periods range from daily to long-term leases.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do you provide operator with machinery?</h3>
+                    <p>Yes, professional operators are available with all machinery rentals. Additional charges may apply.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What is your service area?</h3>
+                    <p>We operate throughout India. We can handle projects of any scale in any region. Contact us for location-specific inquiries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Veko Construction</h4>
+                    <p>Your trusted partner in civil construction and infrastructure development.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="machinery.html">Machinery</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Government Tenders</a></li>
+                        <li><a href="services.html">Private Tenders</a></li>
+                        <li><a href="services.html">Earthwork</a></li>
+                        <li><a href="services.html">Land Development</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Location: India</p>
+                    <p><i class="fas fa-phone"></i> +91 XXXXX XXXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@vekoconstruction.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veko Construction. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
