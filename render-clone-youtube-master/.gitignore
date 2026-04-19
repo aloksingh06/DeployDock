@@ -3,3 +3,5 @@ config.env
 package-lock.json
 userApp
 userAppStatic
+client.zip
+*.zip
