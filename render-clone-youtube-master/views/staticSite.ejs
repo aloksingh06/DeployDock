@@ -3,40 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free Hosting</title>
+    <title>Free Hosting - Static Site</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
     />
+    <style>
+      .site-type-info { font-size: 0.85rem; color: #6c757d; margin-top: 5px; }
+    </style>
   </head>
   <body>
-    <h4><u>Host a Static Site</u></h4>
-    <br />
-    <form action="/host/static/static/<%=state%>" method="post">
-      <%if (state=="update"){%> Title of your project:<input
-        type="text"
-        name="title"
-        value="<%= title%>"
-        class="form-control"
-        readonly
-      /><br />Repository:
-      <select name="repo" id="repo" class="form-select" readonly>
-        <option value="<%= repo%>" selected><%= repo%></option></select
-      ><br />
-      <%}else{%> Title of your project:<input type="text" name="title" /><br />
-      Repository:
-      <select name="repo" id="repo" class="form-select">
-        <%repo.forEach(rep=>{%>
-        <option value="<%= rep.name%>"><%= rep.name%></option>
-        <%})%></select
-      ><br />
-      <%}%> Branch:<input
-        type="text"
-        name="branch"
-        class="form-control"
-      /><br />
+    <div class="container mt-5">
+      <h4><u>Host a Static Site</u></h4>
+      <p class="text-muted mt-3">Upload React/Vue, or normal HTML files. React apps will be built automatically.</p>
+      <form action="/host/static/static/<%=state%>" method="post">
+        <%if (state=="update"){%> 
+          <div class="mb-3">
+            <label class="form-label">Title of your project:</label>
+            <input type="text" name="title" value="<%= title%>" class="form-control" readonly />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Repository:</label>
+            <select name="repo" id="repo" class="form-select" readonly>
+              <option value="<%= repo%>" selected><%= repo%></option>
+            </select>
+          </div>
+        <%}else{%> 
+          <div class="mb-3">
+            <label class="form-label">Title of your project:</label>
+            <input type="text" name="title" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Repository:</label>
+            <select name="repo" id="repo" class="form-select" required>
+              <option value="">-- Select repository --</option>
+              <%repo.forEach(rep=>{%>
+                <option value="<%= rep.name%>"><%= rep.name%></option>
+              <%})%>
+            </select>
+          </div>
+        <%}%>
+        
+        <div class="mb-3">
+          <label class="form-label">Site Type</label>
+          <select name="siteType" id="siteType" class="form-select" required onchange="toggleEnvField()">
+            <option value="react">React / Vite (requires build)</option>
+            <option value="normal">Normal HTML / Static Files</option>
+          </select>
+          <small id="siteTypeInfo" class="site-type-info">Runs npm install & npm run build, uploads from dist/</small>
+        </div>
 
-      <button type="submit" class="btn btn-primary">Submit</button>
-    </form>
+        <div class="mb-3">
+          <label class="form-label">Branch:</label>
+          <input type="text" name="branch" class="form-control" value="main" required />
+        </div>
+
+        <div class="mb-3" id="envFieldContainer">
+          <label class="form-label">Environment Variables <small class="text-muted">(optional)</small></label>
+          <textarea name="env" class="form-control" rows="4" placeholder="VITE_API_URL=https://api.example.com&#10;VITE_APP_NAME=MyApp"></textarea>
+          <small class="form-text text-muted d-block mt-2">
+            Enter one environment variable per line (KEY=VALUE). For Vite apps, prefix with VITE_ (e.g., VITE_API_URL)
+          </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Deploy Static Site</button>
+      </form>
+    </div>
+
+    <script>
+      function toggleEnvField() {
+        const siteType = document.getElementById('siteType').value;
+        const envContainer = document.getElementById('envFieldContainer');
+        const siteTypeInfo = document.getElementById('siteTypeInfo');
+        
+        if (siteType === 'react') {
+          envContainer.style.display = 'block';
+          siteTypeInfo.textContent = 'Runs npm install & npm run build, uploads from dist/';
+        } else {
+          envContainer.style.display = 'none';
+          siteTypeInfo.textContent = 'Uploads files as-is, no build process';
+        }
+      }
+      // Initialize on page load
+      toggleEnvField();
+    </script>
   </body>
 </html>

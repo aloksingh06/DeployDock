@@ -10,7 +10,107 @@ const auto = require("@pulumi/pulumi/automation");
 const fse = require("fs-extra");
 const path = require("path");
 const fs = require("fs");
+const { exec } = require("child_process");
+const { promisify } = require("util");
 const { addObjectToS3 } = require("../utils/addObjectToS3");
+
+const execAsync = promisify(exec);
+
+// Helper function to determine content type for S3 objects
+function getContentType(file) {
+  if (file.endsWith(".html")) return "text/html";
+  if (file.endsWith(".js")) return "application/javascript";
+  if (file.endsWith(".json")) return "application/json";
+  if (file.endsWith(".css")) return "text/css";
+  if (file.endsWith(".png")) return "image/png";
+  if (file.endsWith(".jpg") || file.endsWith(".jpeg")) return "image/jpeg";
+  if (file.endsWith(".gif")) return "image/gif";
+  if (file.endsWith(".svg")) return "image/svg+xml";
+  if (file.endsWith(".woff")) return "font/woff";
+  if (file.endsWith(".woff2")) return "font/woff2";
+  if (file.endsWith(".ttf")) return "font/ttf";
+  return "text/plain";
+}
+
+// Recursive function to upload dist folder to S3
+async function uploadDistFolderToS3(distPath, bucket, bucketPrefix, filename) {
+  try {
+    if (!fs.existsSync(distPath)) {
+      throw new Error(`Build failed: dist folder not found at ${distPath}`);
+    }
+
+    const uploadFile = (filePath, key) => {
+      const object = new aws.s3.BucketObject(
+        filename + "-" + key.replace(/[\/.]/g, "-"),
+        {
+          key: key,
+          bucket: bucket,
+          source: new pulumi.asset.FileAsset(filePath),
+          contentType: getContentType(filePath),
+        }
+      );
+    };
+
+    const walkDir = (dir, prefix) => {
+      const files = fs.readdirSync(dir);
+      files.forEach((file) => {
+        const filePath = path.join(dir, file);
+        const stat = fs.statSync(filePath);
+        const key = prefix ? prefix + "/" + file : file;
+
+        if (stat.isDirectory()) {
+          walkDir(filePath, key);
+        } else {
+          uploadFile(filePath, key);
+        }
+      });
+    };
+
+    walkDir(distPath, bucketPrefix || "");
+  } catch (err) {
+    console.error("Error uploading dist folder:", err);
+    throw err;
+  }
+}
+
+// Helper function to generate safe Pulumi stack name
+function generateSafeStackName(title, githubId) {
+  const safeTitle = String(title)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, ""); // Remove leading/trailing dashes
+  return `${githubId}-${safeTitle}`;
+}
+
+// Helper function to generate unique bucket name
+function generateUniqueBucketName(title, githubId) {
+  const safeTitle = String(title)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const timestamp = Date.now();
+  return `${githubId}-${safeTitle}-${timestamp}`;
+}
+
+// Run build commands in project directory
+async function runBuildInProject(projectPath) {
+  try {
+    console.log("Installing dependencies...");
+    await execAsync("npm install", { cwd: projectPath, maxBuffer: 10 * 1024 * 1024 });
+
+    console.log("Building project...");
+    await execAsync("npm run build", { cwd: projectPath, maxBuffer: 10 * 1024 * 1024 });
+
+    console.log("Build completed successfully");
+  } catch (error) {
+    console.error("Build error:", error);
+    throw new Error(`Build failed: ${error.message}`);
+  }
+}
 
 module.exports.home = async (req, res) => {
   try {
@@ -103,6 +203,7 @@ module.exports.hostStaticSite = async (req, res) => {
   try {
     //fetch repo contents
     //extract the zip file
+    //run build for React/Vite projects (conditionally)
     //delete the zip file
     //send everything to pulumiStatic
     await fse
@@ -113,8 +214,8 @@ module.exports.hostStaticSite = async (req, res) => {
       .catch((err) => {
         console.error(err);
       });
-    let { title, branch, repo } = req.body;
-    console.log(req.body);
+    let { title, branch, repo, siteType, env } = req.body;
+    console.log("Deploy params:", { title, branch, repo, siteType, env });
     const userData = await userSchema.find({ githubId: req.cookies.id });
     axios({
       method: "get",
@@ -148,13 +249,40 @@ module.exports.hostStaticSite = async (req, res) => {
               if (data.length > 1 && data[0] == "bootstrap.zip") data.shift();
               else if (data.length > 1 && data[1] == "bootstrap.zip")
                 data.pop();
+              
+              const projectPath = path.join(__dirname, "/../userAppStatic/" + data[0]);
+              
+              // Write .env file if environment variables provided (only for React)
+              if (siteType === "react" && env) {
+                try {
+                  const envFile = path.join(projectPath, ".env");
+                  fs.writeFileSync(envFile, env);
+                  console.log(".env file created in project root");
+                } catch (envErr) {
+                  console.error("Error creating .env file:", envErr);
+                }
+              }
+              
+              // Run build process only for React/Vite
+              if (siteType === "react") {
+                try {
+                  console.log("React site detected, running build process...");
+                  await runBuildInProject(projectPath);
+                } catch (buildErr) {
+                  console.error("Build process failed:", buildErr);
+                  return res.status(500).json({
+                    success: false,
+                    message: "Build failed: " + buildErr.message,
+                  });
+                }
+              } else {
+                console.log("Normal static site detected, skipping build process...");
+              }
+              
               const nextMessageUrl = process.env.FRONTEND_URL || "http://localhost:3000/message";
               res.redirect(nextMessageUrl);
 
-              const path1 = path.join(
-                __dirname,
-                "/../userAppStatic/" + data[0]
-              );
+              const path1 = path.join(__dirname, "/../userAppStatic/" + data[0]);
               const path2 = path.join(
                 __dirname,
                 "/../userAppStatic/" +
@@ -166,6 +294,8 @@ module.exports.hostStaticSite = async (req, res) => {
                   "," +
                   repo +
                   "," +
+                  siteType +
+                  "," +
                   req.params.state
               );
               fs.rename(path1, path2, (err) => {
@@ -173,8 +303,11 @@ module.exports.hostStaticSite = async (req, res) => {
                 console.log("renamed");
               });
               //pulumi
-              const stack = await auto.LocalWorkspace.selectStack({
-                stackName: "demo",
+              const stackName = generateSafeStackName(title, req.cookies.id);
+              console.log("Static site deployment - Stack name:", stackName);
+              
+              const stack = await auto.LocalWorkspace.createOrSelectStack({
+                stackName: stackName,
                 projectName: "free-hosting",
                 program: pulumiStatic,
               });
@@ -194,7 +327,7 @@ module.exports.hostStaticSite = async (req, res) => {
 };
 const pulumiStatic = async () => {
   try {
-    let filePath, filename, title, githubId, repo, state;
+    let filePath, filename, title, githubId, repo, siteType, state;
     filePath = path.join(__dirname, "/../userAppStatic/");
 
     fs.readdir(filePath, async function (err, files) {
@@ -202,16 +335,26 @@ const pulumiStatic = async () => {
       else {
         filename = files[0];
         filePath = path.join(__dirname, "/../userAppStatic/" + filename);
-        filename = filename.split(",");
-        title = filename[1];
-        githubId = filename[2];
-        repo = filename[3];
-        state = filename[4];
-        console.log(title, githubId, repo, state);
-        let siteBucket = new aws.s3.Bucket(githubId + "-" + title, {
+        const filenameParts = filename.split(",");
+        title = filenameParts[1];
+        githubId = filenameParts[2];
+        repo = filenameParts[3];
+        siteType = filenameParts[4];
+        state = filenameParts[5];
+        console.log("Deployment params:", { title, githubId, repo, siteType, state });
+        
+        // Generate unique resources for this deployment
+        const bucketName = generateUniqueBucketName(title, githubId);
+        console.log("Static site bucket name:", bucketName);
+        console.log("Static site state:", state);
+        
+        // S3 bucket configuration with SPA routing support
+        let siteBucket = new aws.s3.Bucket(bucketName, {
           website: {
             indexDocument: "index.html",
+            errorDocument: "index.html", // SPA routing: redirect 404s to index.html
           },
+          forceDestroy: true, // Allow deletion even if bucket is not empty
         });
 
         const publicAccessBlock = new aws.s3.BucketPublicAccessBlock(
@@ -221,7 +364,7 @@ const pulumiStatic = async () => {
             blockPublicAcls: false,
           }
         );
-        console.log("past this");
+        console.log("Bucket created with SPA routing and forceDestroy enabled");
 
         // Create an S3 Bucket Policy to allow public read of all objects in bucket
         function publicReadPolicyForBucket(bucketName) {
@@ -233,7 +376,7 @@ const pulumiStatic = async () => {
                 Principal: "*",
                 Action: ["s3:GetObject"],
                 Resource: [
-                  `arn:aws:s3:::${bucketName}/*`, // policy refers to bucket name explicitly
+                  `arn:aws:s3:::${bucketName}/*`,
                 ],
               },
             ],
@@ -244,19 +387,35 @@ const pulumiStatic = async () => {
         let bucketPolicy = new aws.s3.BucketPolicy(
           "bucketPolicy",
           {
-            bucket: siteBucket.bucket, // refer to the bucket created earlier
-            policy: siteBucket.bucket.apply(publicReadPolicyForBucket), // use output property `siteBucket.bucket`
+            bucket: siteBucket.bucket,
+            policy: siteBucket.bucket.apply(publicReadPolicyForBucket),
           },
           { dependsOn: publicAccessBlock }
         );
-        console.log("created policy");
+        console.log("Bucket policy created");
 
         siteBucket.websiteEndpoint.apply(async (websiteEndpoint) => {
           siteBucket.bucket.apply(async (bucket) => {
-            // For each file in the directory, create an S3 object stored in `siteBucket`
-            console.log(bucket);
-            await addObjectToS3(filePath, bucket, "", title + "-" + githubId);
-            console.log("created object");
+            // Determine upload path based on site type
+            let uploadPath;
+            if (siteType === "react") {
+              // Upload from dist folder for React/Vite builds
+              uploadPath = path.join(filePath, "dist");
+              console.log("React site detected, uploading from dist folder:", uploadPath);
+            } else {
+              // Upload from root for normal static sites
+              uploadPath = filePath;
+              console.log("Normal static site detected, uploading from root:", uploadPath);
+            }
+            
+            try {
+              await uploadDistFolderToS3(uploadPath, bucket, "", title + "-" + githubId);
+              console.log("Successfully uploaded files to S3");
+            } catch (uploadErr) {
+              console.error("Failed to upload files:", uploadErr);
+              throw uploadErr;
+            }
+            
             if (state && state == "new") {
               await userSchema.findOneAndUpdate(
                 { githubId: githubId },
@@ -273,11 +432,12 @@ const pulumiStatic = async () => {
               );
             }
           });
-          console.log(websiteEndpoint);
+          console.log("Website endpoint:", websiteEndpoint);
         });
       }
     });
   } catch (error) {
+    console.error("Pulumi program error:", error);
     return {
       success: false,
       message: error,
@@ -422,8 +582,13 @@ CMD ${start}`;
                   if (err) console.log(err);
                   console.log("renamed");
                 });
-                const stack = await auto.LocalWorkspace.selectStack({
-                  stackName: "demo",
+                
+                // Pulumi deployment with unique stack name
+                const stackName = generateSafeStackName(title, req.cookies.id);
+                console.log("Web service deployment - Stack name:", stackName);
+                
+                const stack = await auto.LocalWorkspace.createOrSelectStack({
+                  stackName: stackName,
                   projectName: "free-hosting",
                   program: pulumiProgram,
                 });
@@ -460,10 +625,12 @@ const pulumiProgram = async () => {
         repository = filename[3];
         state = filename[4];
 
-        console.log("here it is..", filePath);
-        console.log(title, githubId);
+        console.log("Web service deployment - filePath:", filePath);
+        console.log("Web service deployment - title:", title, "githubId:", githubId);
 
         const tag = githubId + "-" + title;
+        console.log("Docker image tag:", tag);
+        
         let repo = aws.ecr.getRepository({ name: process.env.ECR_REPO_NAME });
 
         await repo
@@ -508,7 +675,7 @@ const pulumiProgram = async () => {
               { async: true }
             );
 
-            console.log("pasttt ittt");
+            console.log("ECS cluster retrieved");
 
             const lb = new awsx.lb.ApplicationLoadBalancer(tag, {
               securityGroups: [process.env.SECURITY_GROUP],
@@ -560,9 +727,9 @@ const pulumiProgram = async () => {
             // console.log("arn--->", cluster.arn);
             const envJson = await fse.readJSON(path.join(filePath, "/config.json"));
             console.log(
-              "e->",
+              "Environment variables:",
               envJson,
-              "string->",
+              "JSON string->",
               JSON.stringify(envJson)
             );
 
@@ -608,7 +775,7 @@ const pulumiProgram = async () => {
               }
             );
             lb.loadBalancer.dnsName.apply(async (dnsName) => {
-              console.log(`dns name is ${dnsName}`);
+              console.log(`Deployment complete - DNS name: ${dnsName}`);
               image.imageName.apply(async (imageName) => {
                 if (state == "new") {
                   await userSchema.findOneAndUpdate(
@@ -629,12 +796,12 @@ const pulumiProgram = async () => {
             });
           })
           .catch((error) => {
-            console.log("error:", error);
+            console.log("Deployment error:", error);
           });
       }
     });
   } catch (error) {
-    console.log(error);
+    console.log("Pulumi program error:", error);
   }
 };
 module.exports.editService = async (req, res) => {
@@ -670,13 +837,17 @@ module.exports.editService = async (req, res) => {
 };
 module.exports.deleteAll = async (req, res) => {
   try {
-    const stack = await auto.LocalWorkspace.selectStack({
-      stackName: "demo",
-      projectName: "free-hosting",
-      program: pulumiProgram,
-    });
+    console.log("Delete all deployments initiated for user:", req.cookies.id);
+    
+    // Note: With unique stack names per deployment, we can't destroy using a single stack name
+    // Instead, we'll clear user data and require Pulumi cleanup separately
+    // Or implement per-stack destruction in a separate endpoint
+    
     await userSchema.updateMany({}, { $set: { sites: [] } });
-    await stack.destroy({ onOutput: console.info() });
+    
+    console.log("All user deployments cleared from database");
+    console.log("Note: AWS resources should be destroyed via Pulumi stack destroy per deployment");
+    
     res.redirect("/auth");
   } catch (error) {
     return res.status(500).json({
